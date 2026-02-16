@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calender</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1e1e2f, #2b5876);
+      }
+
+      .calender {
+        width: 320px;
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        text-align: center;
+      }
+
+      .calender-header {
+        background: #6c63ff;
+        color: #fff;
+        padding: 20px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .calender-header h3 {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      .calender-header span {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .calender-body {
+        padding: 40px 20px;
+      }
+
+      .date {
+        font-size: 70px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .calender-body p {
+        font-size: 18px;
+        color: #777;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calender">
+      <div class="calender-header">
+        <h3 id="month" class="month">MAY</h3>
+        <span>,</span>
+        <h3 id="year" class="year">2027</h3>
+      </div>
+      <div class="calender-body">
+        <h1 class="date" id="date">19</h1>
+        <p class="day-name" id="day-name">Monday</p>
+      </div>
+    </div>
+
+    <script>
+        const monthNo =document.querySelector("#month");
+        const dayNo= document.querySelector("#date");
+        const nameDay =document.querySelector("#day-name")
+        const yearNo = document.querySelector("#year")
+
+        const day =new Date();
+
+        const month = day.getMonth();
+        monthNo.innerHTML = day.toLocaleDateString("en",{
+            month :"long"
+        })  ;
+        const newDay =day.getDay();
+        nameDay.innerHTML=day.toLocaleDateString("en",{
+            weekday :"long"
+        })
+        dayNo.innerHTML= day.getDate();
+        yearNo.innerHTML= day.getFullYear();
+
+    </script>
+  </body>
+</html>
